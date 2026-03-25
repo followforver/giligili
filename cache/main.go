@@ -1,14 +1,18 @@
 package cache
 
 import (
+	"context"
 	"os"
 	"strconv"
 
-	"github.com/go-redis/redis"
+	"github.com/go-redis/redis/v8"
 )
 
 // RedisClient Redis缓存客户端单例
 var RedisClient *redis.Client
+
+// Ctx 全局 context
+var Ctx = context.Background()
 
 // Redis 在中间件中初始化redis链接
 func Redis() {
@@ -19,7 +23,7 @@ func Redis() {
 		DB:       int(db),
 	})
 
-	_, err := client.Ping().Result()
+	_, err := client.Ping(Ctx).Result()
 
 	if err != nil {
 		panic(err)
